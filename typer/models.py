@@ -193,6 +193,8 @@ def Default(value: DefaultType) -> DefaultType:
 
 
 class CommandInfo:
+    """Metadata for a Typer command, used internally to store information from `@app.command()` decorators."""
+
     def __init__(
         self,
         name: str | None = None,
@@ -228,6 +230,8 @@ class CommandInfo:
 
 
 class TyperInfo:
+    """Metadata for a Typer sub-application, used internally to store information from `app.add_typer()` calls."""
+
     def __init__(
         self,
         typer_instance: Optional["Typer"] = Default(None),
@@ -273,6 +277,8 @@ class TyperInfo:
 
 
 class ParameterInfo:
+    """Base class for CLI parameter metadata, holding configuration shared by both options and arguments."""
+
     def __init__(
         self,
         *,
@@ -381,6 +387,8 @@ class ParameterInfo:
 
 
 class OptionInfo(ParameterInfo):
+    """Metadata for a CLI option parameter, created by `typer.Option()`."""
+
     def __init__(
         self,
         *,
@@ -509,6 +517,8 @@ class OptionInfo(ParameterInfo):
 
 
 class ArgumentInfo(ParameterInfo):
+    """Metadata for a CLI argument parameter, created by `typer.Argument()`."""
+
     def __init__(
         self,
         *,
@@ -613,6 +623,8 @@ class ArgumentInfo(ParameterInfo):
 
 
 class ParamMeta:
+    """Stores a function parameter's name, default value, and type annotation after introspection."""
+
     empty = inspect.Parameter.empty
 
     def __init__(
@@ -628,6 +640,8 @@ class ParamMeta:
 
 
 class DeveloperExceptionConfig:
+    """Configuration for how Typer displays exceptions to the developer during development."""
+
     def __init__(
         self,
         *,

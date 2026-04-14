@@ -8,6 +8,8 @@ from typer.main import get_command as _get_command
 
 
 class CliRunner(ClickCliRunner):
+    """A test runner for Typer applications, extending Click's `CliRunner`."""
+
     def invoke(  # type: ignore
         self,
         app: Typer,
